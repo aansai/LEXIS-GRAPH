@@ -1,0 +1,26 @@
+[project]
+name = "lexisgraph"
+version = "0.1.0"
+description = "LexisGraph: multimodal legal document RAG with a knowledge graph"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langfuse>=5.2.0",
+    "langsmith>=0.16.4",
+    "logfire>=6.1.0",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.3",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

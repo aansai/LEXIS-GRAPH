@@ -1,0 +1,58 @@
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal
+
+from pydantic import BaseModel, Field, SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class ModelServer(BaseModel):
+    name: str = Field(min_length=1)
+    api_key: SecretStr = Field(min_length=16)
+
+
+class TenantKey(BaseModel):
+    tenant_id: str = Field(pattern=r"^[A-Za-z0-9_-]+$")
+    api_key: SecretStr = Field(min_length=16)
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        env_nested_delimiter="__",
+        env_ignore_empty=True,
+        extra="forbid",
+        hide_input_in_errors=True,
+        frozen=True,
+    )
+
+    environment: Literal["local", "test", "prod"] = "local"
+    qdrant_url: str = "http://localhost:6333"
+    neo4j_uri: str = "bolt://localhost:7687"
+    neo4j_user: str = "neo4j"
+    neo4j_password: SecretStr = Field(min_length=8)
+    postgres_url: SecretStr | None = None
+    admin_api_key: SecretStr = Field(min_length=16)
+    tenant_api_keys: list[TenantKey] = Field(min_length=1)
+    vlm: ModelServer
+    retriever: ModelServer
+    embedding: ModelServer
+    storage_root: Path = Path("data")
+    logfire_token: SecretStr | None = None
+    langsmith_tracing: bool = False
+    langsmith_api_key: SecretStr | None = None
+    langsmith_project: str = "lexisgraph"
+    langsmith_endpoint: str | None = None
+    langsmith_hide_inputs: bool = True
+    langsmith_hide_outputs: bool = True
+    langfuse_public_key: str | None = None
+    langfuse_secret_key: SecretStr | None = None
+    langfuse_base_url: str = "https://cloud.langfuse.com"
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    return Settings()
+
+settings = get_settings()

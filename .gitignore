@@ -1,0 +1,6 @@
+.env 
+data/uploads/
+data/pages/
+__pycache__/
+*.pyc
+.venv/
