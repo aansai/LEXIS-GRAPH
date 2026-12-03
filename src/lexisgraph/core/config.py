@@ -39,6 +39,7 @@ class Settings(BaseSettings):
     retriever: ModelServer
     embedding: ModelServer
     storage_root: Path = Path("data")
+    model_server_allowed_suffixes: list[str] = Field(default_factory=lambda: ["trycloudflare.com"])
     logfire_token: SecretStr | None = None
     langsmith_tracing: bool = False
     langsmith_api_key: SecretStr | None = None
