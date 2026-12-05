@@ -5,7 +5,6 @@ from dataclasses import dataclass
 from enum import StrEnum
 from typing import Literal
 from urllib.parse import urlsplit
-
 import httpx
 import logfire
 from pydantic import SecretStr
@@ -182,7 +181,7 @@ def get_all_server_status(
         settings = get_settings()
     setup_logfire(settings)  # call it here first, before the threads start
 
-    names = list[ServerName](ServerName)
+    names = list(ServerName)
     with ThreadPoolExecutor(max_workers=len(names)) as pool:
         statuses = pool.map(
             lambda n: check_server_health(n, timeout=timeout, settings=settings),
