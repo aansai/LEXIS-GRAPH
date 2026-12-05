@@ -4,3 +4,4 @@ data/pages/
 __pycache__/
 *.pyc
 .venv/
+scripts/connect_servers.py
