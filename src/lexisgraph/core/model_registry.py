@@ -182,7 +182,7 @@ def get_all_server_status(
         settings = get_settings()
     setup_logfire(settings)  # call it here first, before the threads start
 
-    names = list(ServerName)
+    names = list[ServerName](ServerName)
     with ThreadPoolExecutor(max_workers=len(names)) as pool:
         statuses = pool.map(
             lambda n: check_server_health(n, timeout=timeout, settings=settings),
