@@ -39,6 +39,11 @@ class Settings(BaseSettings):
     retriever: ModelServer
     embedding: ModelServer
     storage_root: Path = Path("data")
+    neo4j_database: str = "neo4j"
+    max_pdf_mb: int = Field(default=50, ge=1, le=500)
+    max_pdf_pages: int = Field(default=300, ge=1, le=5000)
+    page_image_long_side: int = Field(default=1800, ge=800, le=4000)
+    poppler_path: str | None = None
     model_server_allowed_suffixes: list[str] = Field(default_factory=lambda: ["trycloudflare.com"])
     logfire_token: SecretStr | None = None
     langsmith_tracing: bool = False
