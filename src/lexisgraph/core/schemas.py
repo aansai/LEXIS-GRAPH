@@ -10,14 +10,15 @@ PageNumber = Annotated[int, Field(ge=1)]
 
 class DocumentStatus(StrEnum):
     NEW = "new"
+    INDEXING = "indexing"
     INDEXED = "indexed"
-
-
-class PageStatus(StrEnum):
-    PENDING = "pending"
-    DONE = "done"
     FAILED = "failed"
 
+class PageStatus(StrEnum):
+    NEW = "new"
+    INDEXING = "indexing"
+    INDEXED = "indexed"
+    FAILED = "failed"
 
 class Route(StrEnum):
     VISUAL = "visual"
@@ -25,6 +26,16 @@ class Route(StrEnum):
     GRAPH = "graph"
     HYBRID = "hybrid"
 
+class StepName(StrEnum):
+    VISUAL = "visual"
+    READING = "reading"
+    TEXT = "text"
+    GRAPH = "graph"
+
+class StepStatus(StrEnum):
+    PENDING = "pending"
+    DONE = "done"
+    FAILED = "failed"
 
 class Document(BaseModel):
     document_id: SafeId
@@ -35,7 +46,6 @@ class Document(BaseModel):
     page_count: int | None = Field(default=None, ge=1)
     created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
-
 class Page(BaseModel):
     document_id: SafeId
     tenant_id: SafeId
@@ -44,7 +54,6 @@ class Page(BaseModel):
     status: PageStatus = PageStatus.PENDING
     error: str | None = None
 
-
 class PageUnderstanding(BaseModel):
     text: str
     tables: list[str] = Field(default_factory=list)
@@ -52,17 +61,14 @@ class PageUnderstanding(BaseModel):
     has_signature: bool
     page_type: str = Field(min_length=1)
 
-
 class Entity(BaseModel):
     name: str = Field(min_length=1)
     type: str = Field(min_length=1)
-
 
 class Relation(BaseModel):
     source: str = Field(min_length=1)
     target: str = Field(min_length=1)
     type: str = Field(min_length=1)
-
 
 class SearchHit(BaseModel):
     document_id: SafeId
@@ -70,11 +76,9 @@ class SearchHit(BaseModel):
     score: float = Field(allow_inf_nan=False)
     route: Route
 
-
 class Citation(BaseModel):
     document_id: SafeId
     page_number: PageNumber
-
 
 class Answer(BaseModel):
     text: str = Field(min_length=1)
