@@ -120,3 +120,4 @@ def close_neo4j_driver() -> None:
     if driver is not None:
         driver.close()
         logfire.info("Neo4j driver closed")
+        
