@@ -20,6 +20,7 @@ from lexisgraph.core.model_registry import (
 )
 from lexisgraph.core.observability import setup_logfire
 
+
 CLIENT_TIMEOUT = Timeout(connect=10.0, read=300.0, write=60.0, pool=10.0)
 PATH_PATTERN = re.compile(r"/[A-Za-z0-9_\-/]*")
 MIME_TYPES = {"PNG": "image/png", "JPEG": "image/jpeg"}
