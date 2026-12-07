@@ -3,6 +3,8 @@ from pathlib import Path
 import pytest
 from pydantic import SecretStr
 from lexisgraph.core.config import ModelServer, Settings, TenantKey
+from collections.abc import Iterator
+
 OUTSIDE_PREFIXES = ("LANGSMITH_", "LANGCHAIN_", "LANGFUSE_", "LOGFIRE_")
 
 
@@ -48,3 +50,35 @@ def test_settings(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Settings:
         langfuse_base_url="https://cloud.langfuse.com",
     )
     return settings
+
+
+@pytest.fixture
+def neo4j_settings(tmp_path: Path) -> Iterator[Settings]:
+    from pydantic import ValidationError
+
+    from lexisgraph.core.config import get_settings
+    from lexisgraph.graph import client
+
+    try:
+        real = get_settings()
+    except ValidationError:
+        pytest.skip("Real settings are not available. Fill in .env to run the Neo4j tests.")
+
+    settings = real.model_copy(
+        update={"environment": "test", "storage_root": tmp_path / "data"}
+    )
+
+    client.close_neo4j_driver()
+    try:
+        client.get_neo4j_driver(settings)
+    except client.Neo4jUnavailableError as error:
+        pytest.skip(f"Neo4j is not running: {error}")
+
+    yield settings
+
+    # Delete only the test data. Real data never has a tenant id that starts with test_.
+    client.run_cypher(
+        "MATCH (n) WHERE n.tenant_id STARTS WITH 'test_' DETACH DELETE n",
+        settings=settings,
+    )
+    client.close_neo4j_driver()
