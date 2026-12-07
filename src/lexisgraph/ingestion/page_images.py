@@ -30,6 +30,7 @@ POPPLER_MISSING_MESSAGE = (
 class PdfRenderError(RuntimeError):
     """The PDF could not be opened or drawn."""
 
+
 def _render_in_batches(
     path: Path,
     page_count: int,
@@ -108,8 +109,6 @@ def render_pdf_pages(
 
     logfire.info("pdf opened", page_count=page_count)
     return _render_in_batches(path, page_count, settings)
-
-
 
 
 def save_page_images(

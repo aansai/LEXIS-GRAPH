@@ -34,14 +34,12 @@ class IntakeResult:
 
 
 def check_pdf(filename: str, data: bytes, *, settings: Settings | None = None) -> None:
-    """Check the name, the size and the first bytes. Raise InvalidPdfError if bad."""
     settings = settings or get_settings()
 
     if not isinstance(filename, str) or not filename.lower().endswith(".pdf"):
         raise InvalidPdfError(
             "Only PDF files are accepted. The file name must end with .pdf"
         )
-
     if not data:
         raise InvalidPdfError("The file is empty")
 
@@ -51,7 +49,6 @@ def check_pdf(filename: str, data: bytes, *, settings: Settings | None = None) -
         raise InvalidPdfError(
             f"The PDF is {size_mb:.1f} MB. The limit is {settings.max_pdf_mb} MB."
         )
-
     if PDF_MARK not in data[:1024]:
         raise InvalidPdfError(
             "This file is not a real PDF. A PDF must start with %PDF-"
