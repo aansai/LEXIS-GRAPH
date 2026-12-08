@@ -31,5 +31,6 @@ dev = [
 testpaths = ["tests"]
 addopts = "-ra"
 
-[tool.pytest.ini_options]
-env = ["LOGFIRE_IGNORE_NO_CONFIG=1"]
+
+[tool.logfire]
+ignore_no_config = true
