@@ -29,6 +29,9 @@ class Settings(BaseSettings):
 
     environment: Literal["local", "test", "prod"] = "local"
     qdrant_url: str = "http://localhost:6333"
+    qdrant_grpc_port: int = 6334
+    qdrant_prefer_grpc: bool = True
+    qdrant_collection: str = "lexisgraph_pages"
     neo4j_uri: str = "bolt://localhost:7687"
     neo4j_user: str = "neo4j"
     neo4j_password: SecretStr = Field(min_length=8)
@@ -55,6 +58,8 @@ class Settings(BaseSettings):
     langfuse_public_key: str | None = None
     langfuse_secret_key: SecretStr | None = None
     langfuse_base_url: str = "https://cloud.langfuse.com"
+    encode_retries: int = Field(default=3, ge=0, le=10)
+    encode_retry_delay_seconds: float = Field(default=2.0, ge=0, le=60)
 
 
 @lru_cache(maxsize=1)
