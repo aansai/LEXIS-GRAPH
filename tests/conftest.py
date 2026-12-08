@@ -6,8 +6,6 @@ from lexisgraph.core.config import ModelServer, Settings, TenantKey
 from collections.abc import Iterator
 
 
-os.environ["LOGFIRE_IGNORE_NO_CONFIG"] = "1"
-
 OUTSIDE_PREFIXES = ("LANGSMITH_", "LANGCHAIN_", "LANGFUSE_", "LOGFIRE_")
 
 
