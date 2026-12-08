@@ -15,6 +15,7 @@ dependencies = [
     "pillow>=13.0.0",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.3",
+    "qdrant-client>=1.20.0",
 ]
 
 [build-system]
@@ -29,3 +30,6 @@ dev = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+
+[tool.pytest.ini_options]
+env = ["LOGFIRE_IGNORE_NO_CONFIG=1"]
