@@ -82,3 +82,23 @@ def neo4j_settings(tmp_path: Path) -> Iterator[Settings]:
         settings=settings,
     )
     client.close_neo4j_driver()
+
+@pytest.fixture
+def qdrant_settings(test_settings: Settings, monkeypatch) -> Settings:
+    import uuid
+
+    from lexisgraph.indexing import qdrant_store
+
+    settings = test_settings.model_copy(
+        update={"qdrant_collection": f"test_{uuid.uuid4().hex[:10]}"}
+    )
+    monkeypatch.setattr(qdrant_store, "_client", None)
+    try:
+        client = qdrant_store.get_qdrant_client(settings)
+    except qdrant_store.QdrantUnavailableError as error:
+        pytest.skip(f"Qdrant is not running: {error}")
+    yield settings
+    if client.collection_exists(settings.qdrant_collection):
+        client.delete_collection(settings.qdrant_collection)
+    client.close()
+    monkeypatch.setattr(qdrant_store, "_client", None)
