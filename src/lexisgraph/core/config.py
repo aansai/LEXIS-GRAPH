@@ -60,6 +60,8 @@ class Settings(BaseSettings):
     langfuse_base_url: str = "https://cloud.langfuse.com"
     encode_retries: int = Field(default=3, ge=0, le=10)
     encode_retry_delay_seconds: float = Field(default=2.0, ge=0, le=60)
+    page_read_max_tokens: int = Field(default=3000, ge=256, le=5000)
+    page_read_json_schema: bool = True
 
 
 @lru_cache(maxsize=1)
