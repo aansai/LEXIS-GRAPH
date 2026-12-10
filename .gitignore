@@ -5,3 +5,4 @@ __pycache__/
 *.pyc
 .venv/
 scripts/connect_servers.py
+data
