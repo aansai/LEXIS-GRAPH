@@ -5,6 +5,7 @@ description = "LexisGraph: multimodal legal document RAG with a knowledge graph"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "fastembed>=0.9.1",
     "httpx>=0.29.0",
     "langfuse>=5.2.0",
     "langsmith>=0.16.4",
