@@ -62,6 +62,14 @@ class Settings(BaseSettings):
     encode_retry_delay_seconds: float = Field(default=2.0, ge=0, le=60)
     page_read_max_tokens: int = Field(default=3000, ge=256, le=5000)
     page_read_json_schema: bool = True
+    embed_query_instruction: str = Field(
+    default="Given a question about a legal document, retrieve the page text that answers it",
+    min_length=5,
+    max_length=300,
+)
+    bm25_language: str = "english"
+    bm25_avg_len: float = Field(default=256.0, gt=0, le=100000)
+    bm25_model_dir: Path | None = None
 
 
 @lru_cache(maxsize=1)
